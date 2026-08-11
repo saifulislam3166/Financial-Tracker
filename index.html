@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>MyFinance | Advanced Financial Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">৳</span><span>MyFinance</span></div>
+    <div class="brand-sub">Advanced Financial Planner</div>
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+      <button class="nav-btn" data-page="budget">▣ <span>Monthly Budget</span></button>
+      <button class="nav-btn" data-page="liabilities">▤ <span>Liabilities</span></button>
+      <button class="nav-btn" data-page="emergency">✚ <span>Emergency Fund</span></button>
+      <button class="nav-btn" data-page="savings">▰ <span>Savings</span></button>
+      <button class="nav-btn" data-page="investment">↗ <span>Investment</span></button>
+      <button class="nav-btn" data-page="stocks">★ <span>Stock Analysis</span></button>
+      <button class="nav-btn" data-page="goals">◎ <span>Goals</span></button>
+    </nav>
+    <div class="sidebar-note">Built from your Advanced Financial Planner workbook.</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div>
+        <div class="eyebrow">PERSONAL FINANCE</div>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="top-actions">
+        <button class="ghost-btn" id="resetBtn">Reset sample data</button>
+        <button class="primary-btn" id="quickAdd">+ Add</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <div class="hero">
+        <div>
+          <span class="pill">Your financial command center</span>
+          <h2>Plan. Track. Grow.</h2>
+          <p>Monitor cash flow, debt, savings, investments and long-term goals in one place.</p>
+        </div>
+        <div class="hero-number"><span>Projected net worth</span><strong id="heroNetWorth">৳0</strong></div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><span>Financial liabilities</span><strong id="dashDebt">৳0</strong><small>Outstanding debt</small></div>
+        <div class="stat-card"><span>Emergency fund</span><strong id="dashEmergency">৳0</strong><small>Liquid safety reserve</small></div>
+        <div class="stat-card"><span>Savings</span><strong id="dashSavings">৳0</strong><small>Current savings</small></div>
+        <div class="stat-card"><span>Investment</span><strong id="dashInvestment">৳0</strong><small>Portfolio cost/value</small></div>
+        <div class="stat-card"><span>Goals</span><strong id="dashGoals">৳0</strong><small>Total goal target</small></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head"><div><h3>Monthly cash flow</h3><p>Based on your workbook projection logic</p></div></div>
+          <div class="chart-wrap"><canvas id="cashflowChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Financial allocation</h3><p>Current position</p></div></div>
+          <div class="chart-wrap donut"><canvas id="allocationChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h3>Key indicators</h3><p>Quick view of your financial health</p></div></div>
+        <div class="indicator-grid">
+          <div><span>Monthly income</span><strong id="kpiIncome">৳0</strong></div>
+          <div><span>Monthly expenses</span><strong id="kpiExpense">৳0</strong></div>
+          <div><span>Monthly savings</span><strong id="kpiSavings">৳0</strong></div>
+          <div><span>Savings rate</span><strong id="kpiRate">0%</strong></div>
+          <div><span>Debt-to-income</span><strong id="kpiDti">0%</strong></div>
+          <div><span>Goal completion</span><strong id="kpiGoal">0%</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUDGET -->
+    <section class="page" id="page-budget">
+      <div class="section-title"><div><h2>Monthly Budget</h2><p>Editable budget based on the workbook's Budget / KPI structure.</p></div><button class="primary-btn" id="saveBudget">Save budget</button></div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head"><div><h3>Budget items</h3><p>Add or change your monthly plan.</p></div><button class="small-btn" id="addBudget">+ Item</button></div>
+          <div id="budgetRows"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Budget KPIs</h3><p>Calculated automatically.</p></div></div>
+          <div class="kpi-list">
+            <div><span>Monthly income</span><strong id="budgetIncome">৳0</strong></div>
+            <div><span>Total expenses</span><strong id="budgetExpenses">৳0</strong></div>
+            <div><span>Planned savings</span><strong id="budgetSavings">৳0</strong></div>
+            <div><span>Investment</span><strong id="budgetInvestment">৳0</strong></div>
+            <div><span>Debt payment</span><strong id="budgetDebtPay">৳0</strong></div>
+            <div class="total-row"><span>Net cash flow</span><strong id="budgetCashflow">৳0</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>60-month projection</h3><p>Mirrors the workbook: salary +10% yearly, expenses +5% yearly, debt repayment, SIP and emergency fund.</p></div></div>
+        <div class="table-scroll"><table id="projectionTable"></table></div>
+      </div>
+    </section>
+
+    <!-- LIABILITIES -->
+    <section class="page" id="page-liabilities">
+      <div class="section-title"><div><h2>Financial Liabilities</h2><p>Track loans and repayment schedule.</p></div><button class="primary-btn" id="addLiability">+ Liability</button></div>
+      <div class="stat-grid compact">
+        <div class="stat-card"><span>Total loan</span><strong id="loanTotal">৳0</strong></div>
+        <div class="stat-card"><span>Paid</span><strong id="loanPaid">৳0</strong></div>
+        <div class="stat-card"><span>Remaining</span><strong id="loanRemaining">৳0</strong></div>
+      </div>
+      <div class="panel"><div class="table-scroll"><table><thead><tr><th>Name</th><th>Original loan</th><th>Paid</th><th>Remaining</th><th>Action</th></tr></thead><tbody id="liabilityTable"></tbody></table></div></div>
+      <div class="panel"><div class="panel-head"><div><h3>Repayment schedule</h3><p>Upcoming payments from the workbook.</p></div></div><div class="table-scroll"><table><thead><tr><th>Month</th><th>Name</th><th>Amount</th></tr></thead><tbody id="repaymentTable"></tbody></table></div></div>
+    </section>
+
+    <!-- EMERGENCY -->
+    <section class="page" id="page-emergency">
+      <div class="section-title"><div><h2>Emergency Fund</h2><p>Keep a dedicated safety reserve.</p></div><button class="primary-btn" id="addEmergency">+ Fund</button></div>
+      <div class="stat-grid compact"><div class="stat-card"><span>Emergency fund</span><strong id="emergencyTotal">৳0</strong></div><div class="stat-card"><span>Target</span><strong id="emergencyTarget">৳100,000</strong></div><div class="stat-card"><span>Progress</span><strong id="emergencyProgress">0%</strong></div></div>
+      <div class="panel"><div class="table-scroll"><table><thead><tr><th>Bank / Institute</th><th>Product</th><th>Amount</th><th>Remarks</th><th></th></tr></thead><tbody id="emergencyTable"></tbody></table></div></div>
+    </section>
+
+    <!-- SAVINGS -->
+    <section class="page" id="page-savings">
+      <div class="section-title"><div><h2>Savings</h2><p>Track deposits across institutions and products.</p></div><button class="primary-btn" id="addSaving">+ Saving</button></div>
+      <div class="stat-grid compact"><div class="stat-card"><span>Total savings</span><strong id="savingsTotal">৳0</strong></div><div class="stat-card"><span>Accounts</span><strong id="savingsCount">0</strong></div></div>
+      <div class="panel"><div class="table-scroll"><table><thead><tr><th>Institute</th><th>Product</th><th>Amount</th><th>Remarks</th><th></th></tr></thead><tbody id="savingsTable"></tbody></table></div></div>
+    </section>
+
+    <!-- INVESTMENT -->
+    <section class="page" id="page-investment">
+      <div class="section-title"><div><h2>Investment</h2><p>Track stocks and direct investments.</p></div><button class="primary-btn" id="addInvestment">+ Investment</button></div>
+      <div class="stat-grid compact"><div class="stat-card"><span>Portfolio cost</span><strong id="portfolioCost">৳0</strong></div><div class="stat-card"><span>Holdings</span><strong id="holdingCount">0</strong></div></div>
+      <div class="panel"><div class="table-scroll"><table><thead><tr><th>Stock / Asset</th><th>Buy price</th><th>Quantity</th><th>Amount</th><th>Remarks</th><th></th></tr></thead><tbody id="investmentTable"></tbody></table></div></div>
+      <div class="panel checklist"><h3>Dividend investment checklist</h3><div class="check-grid">
+        <div>✓ Dividend yield</div><div>✓ Dividend growth</div><div>✓ Payout ratio</div><div>✓ EPS growth</div><div>✓ Revenue growth</div><div>✓ Free cash flow</div><div>✓ Debt level</div><div>✓ ROE</div>
+      </div></div>
+    </section>
+
+    <!-- STOCKS -->
+    <section class="page" id="page-stocks">
+      <div class="section-title"><div><h2>Stock Analysis</h2><p>Workbook scoring model: 100 points.</p></div><button class="primary-btn" id="addStock">+ Stock</button></div>
+      <div class="panel scoring-note"><strong>Scoring weights:</strong> Dividend History 25 • Dividend Growth 20 • EPS Growth 20 • Financial Strength 15 • Yield 10 • Valuation/P-E 10</div>
+      <div class="panel"><div class="table-scroll"><table><thead><tr><th>Company</th><th>Sector</th><th>Price</th><th>Dividend</th><th>Yield</th><th>EPS</th><th>P/E</th><th>Score</th><th>Rating</th><th></th></tr></thead><tbody id="stockTable"></tbody></table></div></div>
+    </section>
+
+    <!-- GOALS -->
+    <section class="page" id="page-goals">
+      <div class="section-title"><div><h2>Goals</h2><p>Turn long-term plans into measurable targets.</p></div><button class="primary-btn" id="addGoal">+ Goal</button></div>
+      <div class="stat-grid compact"><div class="stat-card"><span>Total target</span><strong id="goalTargetTotal">৳0</strong></div><div class="stat-card"><span>Current amount</span><strong id="goalCurrentTotal">৳0</strong></div><div class="stat-card"><span>Overall progress</span><strong id="goalOverallProgress">0%</strong></div></div>
+      <div class="goal-grid" id="goalGrid"></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modal"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
